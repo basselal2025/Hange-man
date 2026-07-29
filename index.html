@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Memory Game</title>
+    <link rel="stylesheet" href="Style.css" />
+  </head>
+  <body>
+
+    <div class="control-buttons">
+      <span>Start Game</span>
+
+    </div>
+    <div class="info-container">
+      <div class="name">Hello: <span></span></div>
+      <div class="tries">Wrong Tries: <span>0</span></div>
+      <div class="remaining">Remaining Attempts: <span>20</span></div>
+    </div>
+
+    <!-- حاوية رئيسية واحدة لجميع البطاقات -->
+    <div class="memory-game-blocks">
+      <!-- Angular -->
+      <div class="game-block" data-name="angular">
+        <div class="face front"></div>
+        <div class="face back">
+          <img src="img/Imge12.jpg" alt="Angular" />
+        </div>
+      </div>
+      <div class="game-block" data-name="angular">
+        <div class="face front"></div>
+        <div class="face back">
+          <img src="img/Imge12.jpg" alt="Angular" />
+        </div>
+      </div>
+
+      <!-- Eren -->
+      <div class="game-block" data-name="Eren">
+        <div class="face front"></div>
+        <div class="face back">
+          <img src="img/imge23.jpg" alt="Eren" />
+        </div>
+      </div>
+      <div class="game-block" data-name="Eren">
+        <div class="face front"></div>
+        <div class="face back">
+          <img src="img/imge23.jpg" alt="Eren" />
+        </div>
+      </div>
+
+      <!-- Saski -->
+      <div class="game-block" data-name="Saski">
+        <div class="face front"></div>
+        <div class="face back">
+          <img src="img/wallpaper_1.jpg" alt="Saski" />
+        </div>
+      </div>
+      <div class="game-block" data-name="Saski">
+        <div class="face front"></div>
+        <div class="face back">
+          <img src="img/wallpaper_1.jpg" alt="Saski" />
+        </div>
+      </div>
+
+      <!-- Yeager -->
+      <div class="game-block" data-name="Yeager">
+        <div class="face front"></div>
+        <div class="face back">
+          <img src="img/wallpaper_15.jpg" alt="Yeager" />
+        </div>
+      </div>
+      <div class="game-block" data-name="Yeager">
+        <div class="face front"></div>
+        <div class="face back">
+          <img src="img/wallpaper_15.jpg" alt="Yeager" />
+        </div>
+      </div>
+
+      <!-- Yuwhan -->
+      <div class="game-block" data-name="Yuwhan">
+        <div class="face front"></div>
+        <div class="face back">
+          <img src="img/wallpaper_33.jpg" alt="Yuwhan" />
+        </div>
+      </div>
+      <div class="game-block" data-name="Yuwhan">
+        <div class="face front"></div>
+        <div class="face back">
+          <img src="img/wallpaper_33.jpg" alt="Yuwhan" />
+        </div>
+      </div>
+
+      <!-- Itahs -->
+      <div class="game-block" data-name="Itahs">
+        <div class="face front"></div>
+        <div class="face back">
+          <img src="img/wallpaper_37.jpg" alt="Itahs" />
+        </div>
+      </div>
+      <div class="game-block" data-name="Itahs">
+        <div class="face front"></div>
+        <div class="face back">
+          <img src="img/wallpaper_37.jpg" alt="Itahs" />
+        </div>
+      </div>
+
+      <!-- Kakashi -->
+      <div class="game-block" data-name="Kakashi">
+        <div class="face front"></div>
+        <div class="face back">
+          <img src="img/wallpaper_40.jpg" alt="Kakashi" />
+        </div>
+      </div>
+      <div class="game-block" data-name="Kakashi">
+        <div class="face front"></div>
+        <div class="face back">
+          <img src="img/wallpaper_40.jpg" alt="Kakashi" />
+        </div>
+      </div>
+
+      <!-- Mikasa -->
+      <div class="game-block" data-name="Mikasa">
+        <div class="face front"></div>
+        <div class="face back">
+          <img src="img/wallpaper_45.jpg" alt="Mikasa" />
+        </div>
+      </div>
+      <div class="game-block" data-name="Mikasa">
+        <div class="face front"></div>
+        <div class="face back">
+          <img src="img/wallpaper_45.jpg" alt="Mikasa" />
+        </div>
+      </div>
+
+      <!-- Toje -->
+      <div class="game-block" data-name="Toje">
+        <div class="face front"></div>
+        <div class="face back">
+          <img src="img/wallpaper_49.jpg" alt="Toje" />
+        </div>
+      </div>
+      <div class="game-block" data-name="Toje">
+        <div class="face front"></div>
+        <div class="face back">
+          <img src="img/wallpaper_49.jpg" alt="Toje" />
+        </div>
+      </div>
+
+      <!-- Gojo -->
+      <div class="game-block" data-name="Gojo">
+        <div class="face front"></div>
+        <div class="face back">
+          <img src="img/wallpaper_9.jpg" alt="Gojo" />
+        </div>
+      </div>
+      <div class="game-block" data-name="Gojo">
+        <div class="face front"></div>
+        <div class="face back">
+          <img src="img/wallpaper_9.jpg" alt="Gojo" />
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <!-- Result modal -->
+    <div id="result-modal" class="modal hidden">
+      <div class="modal-content">
+        <h2 id="result-title"></h2>
+        <p id="result-message"></p>
+        <button id="restart-btn">إعادة المحاولة</button>
+      </div>
+    </div>
+
+    <script src="main.js"></script>
+  </body>
+</html>

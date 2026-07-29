@@ -1,0 +1,392 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: radial-gradient(circle at top left, rgba(33, 150, 243, 0.18), transparent 28%),
+                radial-gradient(circle at bottom right, rgba(156, 39, 176, 0.14), transparent 28%),
+                #eef2f7;
+    color: #1c2431;
+    padding: 24px;
+}
+
+.control-buttons {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(10, 25, 47, 0.92);
+}
+
+.control-buttons span {
+    font-size: 34px;
+    color: #102a43;
+    cursor: pointer;
+    background: linear-gradient(135deg, #45b3ff, #2f80ed);
+    padding: 18px 38px;
+    text-align: center;
+    border-radius: 999px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    box-shadow: 0 18px 42px rgba(15, 96, 162, 0.26);
+}
+
+.info-container {
+    max-width: 1080px;
+    width: min(100%, 1080px);
+    margin: 16px auto 0;
+    background: rgba(255, 255, 255, 0.92);
+    padding: 18px 22px;
+    font-size: 20px;
+    border-radius: 20px;
+    border: 1px solid rgba(33, 150, 243, 0.25);
+    box-shadow: 0 18px 36px rgba(15, 52, 83, 0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.info-container .name,
+.info-container .tries,
+.info-container .remaining {
+    width: auto;
+    text-align: left;
+    flex: 1 1 200px;
+}
+
+.info-container .name span,
+.info-container .tries span,
+.info-container .remaining span {
+    font-weight: 700;
+    color: #0f172a;
+}
+
+
+.memory-game-blocks {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    width: min(760px, 100%);
+    margin: 20px auto;
+}
+
+.game-block {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    position: relative;
+    overflow: hidden;
+    border-radius: 22px;
+    perspective: 1100px;
+    transform-style: preserve-3d;
+    cursor: pointer;
+    transition: transform 0.25s ease;
+    box-shadow: 0 14px 34px rgba(15, 52, 83, 0.12);
+}
+
+.game-block:hover {
+    transform: translateY(-3px);
+}
+
+.game-block.no-clicking {
+    pointer-events: none;
+}
+
+.game-block .face {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    backface-visibility: hidden;
+    transition: transform 0.5s cubic-bezier(.2,.8,.2,1), background 0.3s ease;
+    border-radius: 22px;
+}
+
+.game-block .front {
+    background: linear-gradient(180deg, #1f2937 0%, #111827 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: rotateY(0deg);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06);
+}
+
+.game-block .front:before{
+    content: '!';
+    color: #f8fafc;
+    font-size: 88px;
+    font-weight: 800;
+    text-shadow: 0 12px 30px rgba(0,0,0,0.25);
+}
+
+.game-block .back {
+    background: #0f172a;
+    transform: rotateY(-180deg);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06);
+    position: relative;
+}
+
+.game-block img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 22px;
+}
+
+.game-block .back::after {
+    display: none;
+    position: absolute;
+    inset: 0;
+    color: #ffffff;
+    font-size: 54px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    background: rgba(15, 23, 42, 0.16);
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+@media (max-width: 600px) {
+    .game-block .back::after {
+        font-size: 48px;
+    }
+}
+
+@media (max-width: 420px) {
+    .game-block .back::after {
+        font-size: 42px;
+    }
+}
+
+/* hide the exclamation mark on matched blocks */
+.game-block.has-match .front:before {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease;
+}
+
+.game-block.has-match {
+    cursor: default;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15) inset;
+    pointer-events: none;
+}
+
+/* Modal (win/lose) styles */
+.modal {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(15, 23, 42, 0.72);
+    z-index: 9999;
+}
+.modal.hidden { display: none; }
+.modal .modal-content {
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    padding: 28px 30px;
+    border-radius: 24px;
+    max-width: 420px;
+    width: min(92%, 420px);
+    text-align: center;
+    box-shadow: 0 24px 58px rgba(15, 23, 42, 0.18);
+    border: 1px solid rgba(59, 130, 246, 0.18);
+}
+.modal .modal-content h2 {
+    margin: 0 0 10px 0;
+    font-size: 28px;
+    letter-spacing: 0.02em;
+    color: #0f172a;
+}
+.modal .modal-content p {
+    margin: 0 0 22px 0;
+    color: #334155;
+    line-height: 1.6;
+}
+#restart-btn {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: #fff;
+    border: none;
+    padding: 14px 22px;
+    border-radius: 999px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 12px 26px rgba(37, 99, 235, 0.24);
+}
+#restart-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 16px 32px rgba(37, 99, 235, 0.28);
+}
+
+.remaining span {
+    display: inline-block;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+@keyframes attempt-increase {
+    0% { transform: scale(1); color: #000; }
+    50% { transform: scale(1.35); color: #2e7d32; }
+    100% { transform: scale(1); color: #000; }
+}
+
+.remaining span.increase {
+    animation: attempt-increase 0.35s ease forwards;
+}
+
+.game-block.isflipped .front {
+    transform: rotateY(180deg);
+}
+
+.game-block.isflipped .back {
+    transform: rotateY(0deg);
+}
+
+.memory-game-blocks .game-block.isflipped,
+.memory-game-blocks .game-block.has-match {
+    -webkit-transform: rotateY(180deg);
+    -moz-transform: rotateY(180deg);
+    transform: rotateY(180deg);
+}
+
+@media (max-width: 900px) {
+    .info-container {
+        font-size: 20px;
+        padding: 16px;
+    }
+
+    .info-container .name,
+    .info-container .tries,
+    .info-container .remaining {
+        float: none;
+        width: 100%;
+        text-align: center;
+        margin-bottom: 10px;
+    }
+
+    .memory-game-blocks {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        width: min(100%, 680px);
+        margin: 16px auto;
+    }
+
+    .game-block {
+        min-height: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .control-buttons span {
+        font-size: 24px;
+        padding: 14px 22px;
+    }
+
+    .info-container {
+        padding: 12px;
+        border-width: 1px;
+    }
+
+    .info-container .name,
+    .info-container .tries,
+    .info-container .remaining {
+        font-size: 17px;
+    }
+
+    .memory-game-blocks {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 5px;
+        width: 100%;
+        margin: 10px auto;
+    }
+
+    .game-block {
+        min-height: 0;
+    }
+
+    .game-block .front:before {
+        font-size: 56px;
+    }
+
+    .modal .modal-content {
+        padding: 16px 18px;
+    }
+
+    .modal .modal-content h2 {
+        font-size: 20px;
+    }
+
+    .modal .modal-content p {
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 420px) {
+    .memory-game-blocks {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+    }
+
+    .control-buttons span {
+        width: 94%;
+        font-size: 22px;
+        padding: 12px 18px;
+    }
+
+    .game-block {
+        min-height: 0;
+    }
+
+    .game-block .front:before {
+        font-size: 52px;
+    }
+
+    .game-block .back::after {
+        display: flex;
+        font-size: 32px;
+        letter-spacing: 0.1em;
+    }
+
+    .game-block[data-name='angular'] .back::after {
+        content: 'A';
+    }
+    .game-block[data-name='Eren'] .back::after {
+        content: 'E';
+    }
+    .game-block[data-name='Saski'] .back::after {
+        content: 'S';
+    }
+    .game-block[data-name='Yeager'] .back::after {
+        content: 'Y';
+    }
+    .game-block[data-name='Yuwhan'] .back::after {
+        content: 'U';
+    }
+    .game-block[data-name='Itahs'] .back::after {
+        content: 'I';
+    }
+    .game-block[data-name='Kakashi'] .back::after {
+        content: 'K';
+    }
+    .game-block[data-name='Mikasa'] .back::after {
+        content: 'M';
+    }
+    .game-block[data-name='Toje'] .back::after {
+        content: 'T';
+    }
+    .game-block[data-name='Gojo'] .back::after {
+        content: 'G';
+    }
+}
